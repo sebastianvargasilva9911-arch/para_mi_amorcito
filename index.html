@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para mi amor ✨</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#121a33;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --accent:#ff4fd8;
+      --accent2:#6ee7ff;
+      --shadow: 0 20px 50px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 600px at 20% 10%, rgba(255,79,216,.20), transparent 60%),
+        radial-gradient(700px 500px at 80% 20%, rgba(110,231,255,.20), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(11,16,32,.75), rgba(11,16,32,0));
+      padding: 14px 0 8px;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 24px rgba(255,79,216,.35);
+    }
+
+    .links{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .links a{
+      color: var(--muted);
+      text-decoration:none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: .2s;
+      font-size: 14px;
+    }
+    .links a:hover{
+      color: var(--text);
+      border-color: var(--stroke);
+      background: rgba(255,255,255,.06);
+    }
+
+    .hero{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px){
+      .hero{ grid-template-columns:1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+    }
+    .pad{ padding: 22px; }
+
+    .title{
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.05;
+      margin: 0 0 10px;
+    }
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .chips{ display:flex; gap:10px; flex-wrap:wrap; margin: 14px 0 0; }
+    .chip{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.12);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ctaRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px; }
+    button{
+      appearance:none;
+      border: 0;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: transform .06s ease, filter .2s;
+      user-select:none;
+    }
+    button:active{ transform: scale(.98); }
+
+    .btnPrimary{
+      color:#0b1020;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 30px rgba(255,79,216,.18);
+    }
+    .btnGhost{
+      color: var(--text);
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--stroke);
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+
+    .counter{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat{
+      padding: 12px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.12);
+      text-align:center;
+    }
+    .stat b{
+      display:block;
+      font-size: 22px;
+      letter-spacing:.3px;
+    }
+    .stat span{
+      display:block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section{
+      margin-top: 18px;
+    }
+    .section h2{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 860px){
+      .gallery{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px){
+      .gallery{ grid-template-columns:1fr; }
+    }
+
+    .ph{
+      position:relative;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      overflow:hidden;
+      background: rgba(0,0,0,.15);
+      min-height: 170px;
+    }
+    .ph img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.02);
+    }
+    .ph .cap{
+      position:absolute;
+      left: 10px;
+      bottom: 10px;
+      right: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      color: rgba(255,255,255,.88);
+    }
+
+    .note{
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.12);
+      padding: 14px;
+      color: var(--muted);
+      line-height:1.5;
+      font-size: 14px;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.5);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.92);
+      padding: 10px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      max-width: min(92vw, 720px);
+      text-align:center;
+    }
+    .toast.show{ opacity: 1; transform: translateX(-50%) translateY(-6px); }
+
+    /* Confetti canvas */
+    canvas#confetti{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      z-index: 999;
+    }
+
+    /* ======= CARTA ======= */
+    .letterWrap{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .paper{
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.16);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.86)),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0,0,0,.00) 0px,
+          rgba(0,0,0,.00) 26px,
+          rgba(15, 23, 42, .10) 27px
+        );
+      box-shadow: 0 30px 70px rgba(0,0,0,.35);
+      overflow:hidden;
+      padding: 18px;
+    }
+
+    .paper:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(700px 280px at 20% 0%, rgba(255,79,216,.18), transparent 60%),
+                  radial-gradient(700px 280px at 80% 10%, rgba(110,231,255,.16), transparent 60%);
+      pointer-events:none;
+      mix-blend-mode:multiply;
+      opacity:.55;
+    }
+
+    .paperInner{
+      position:relative;
+      color: rgba(10, 15, 30, .90);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      background: rgba(255,255,255,.70);
+      backdrop-filter: blur(2px);
+    }
+
+    .paperHeader{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .paperHeader h3{
+      margin:0;
+      font-size: 18px;
+      color: rgba(10,15,30,.92);
+      letter-spacing:.2px;
+    }
+    .paperHeader .date{
+      font-size: 13px;
+      color: rgba(10,15,30,.55);
+      white-space:nowrap;
+    }
+
+    textarea#cartaInput{
+      width:100%;
+      min-height: 280px;
+      resize: vertical;
+      border: 1px solid rgba(10,15,30,.12);
+      border-radius: 14px;
+      padding: 14px 14px;
+      outline:none;
+      background: rgba(255,255,255,.75);
+      color: rgba(10, 15, 30, .92);
+      line-height: 1.75;
+      font-size: 18px;
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", "Comic Sans MS", cursive;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    textarea#cartaInput::placeholder{
+      color: rgba(10,15,30,.45);
+    }
+
+    .firmaRow{
+      display:flex;
+      justify-content:flex-end;
+      margin-top: 10px;
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", "Comic Sans MS", cursive;
+      font-size: 22px;
+      color: rgba(10,15,30,.82);
+    }
+
+    .letterBtns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .paperNote{
+      color: rgba(10,15,30,.60);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* ======= IMPRIMIR A PDF (Opción B: ella imprime/guarda desde su dispositivo) ======= */
+    @media print{
+      header, #confetti, .toast, .links, .ctaRow, #fotos, #tiempo, .hero { display:none !important; }
+      body{ background:#fff !important; color:#111 !important; }
+      .wrap{ max-width: 900px; padding: 0 !important; margin: 0 auto !important; }
+
+      #carta{ margin-top: 0 !important; }
+      .card{ box-shadow:none !important; border:none !important; background: transparent !important; }
+      .paper{ box-shadow:none !important; border: 1px solid #ddd !important; }
+      .letterBtns{ display:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="confetti"></canvas>
+
+  <header class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Para mi novia 💗</span>
+      </div>
+      <nav class="links">
+        <a href="#inicio">Inicio</a>
+        <a href="#tiempo">Tiempo</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#carta">Carta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="inicio">
+    <section class="hero">
+      <div class="card pad">
+        <h1 class="title">Hola, <span id="nombre">Amor</span> ✨</h1>
+        <p class="subtitle">
+          Hice esta página solo para ti. Es simple, pero es nuestra:
+          un lugar con recuerdos, tiempo y un botón que explota en alegría 😄
+        </p>
+
+        <div class="chips">
+          <span class="chip">💬 “Eres mi lugar seguro”</span>
+          <span class="chip">🌙 “Te elegiría mil veces”</span>
+          <span class="chip">🎧 “Nuestra canción suena aquí”</span>
+        </div>
+
+        <div class="ctaRow">
+          <button class="btnPrimary" id="btnSorpresa">Sorpresa ✨</button>
+          <button class="btnGhost" id="btnCopiar">Copiar mensajito 💌</button>
+        </div>
+
+        <p class="note" style="margin-top:14px" id="frase">
+          “Gracias por existir. Contigo, lo simple se vuelve bonito.”
+        </p>
+      </div>
+
+      <div class="side">
+        <div class="card pad" id="tiempo">
+          <h2 style="margin:0 0 6px;">⏳ Tiempo juntos</h2>
+          <p class="subtitle" style="margin:0 0 10px;">
+            Desde <b id="fechaTexto"></b>
+          </p>
+          <div class="counter" aria-label="contador de tiempo">
+            <div class="stat"><b id="d">0</b><span>días</span></div>
+            <div class="stat"><b id="h">0</b><span>horas</span></div>
+            <div class="stat"><b id="m">0</b><span>min</span></div>
+            <div class="stat"><b id="s">0</b><span>seg</span></div>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <h2 style="margin:0 0 10px;">📌 Mini promesa</h2>
+          <div class="note">
+            No importa el día, ni el ánimo, ni el caos:
+            <b style="color:rgba(255,255,255,.9)">yo estoy aquí.</b>
+            <br><br>
+            <span style="color:rgba(255,255,255,.75)">— De mí para ti</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fotos">
+      <h2>📷 Fotos / recuerdos</h2>
+      <div class="gallery">
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?auto=format&fit=crop&w=1200&q=70" alt="recuerdo 1">
+          <div class="cap">Nuestro primer plan bonito 🌿</div>
+        </div>
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1520975869018-71f0f8d3a1a0?auto=format&fit=crop&w=1200&q=70" alt="recuerdo 2">
+          <div class="cap">Donde todo se sintió “sí” ✨</div>
+        </div>
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=70" alt="recuerdo 3">
+          <div class="cap">Tu risa me arregla el día 💗</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CARTA ======= -->
+    <section class="section" id="carta">
+      <h2>💌 Carta para ti</h2>
+
+      <div class="card pad">
+        <p class="subtitle" style="margin-top:0">
+          Escribe una carta romántica y luego presiona “Descargar PDF” para guardarla como PDF en su dispositivo.
+        </p>
+
+        <div class="letterWrap">
+          <div class="paper">
+            <div class="paperInner">
+              <div class="paperHeader">
+                <h3>Para <span id="paraNombre">mi amor</span> ✨</h3>
+                <span class="date" id="cartaFecha">—</span>
+              </div>
+
+              <textarea id="cartaInput" placeholder="Ej:
+Amor…
+Hoy pensé en ti cuando…
+Y me di cuenta que…
+"></textarea>
+
+              <div class="firmaRow">
+                <span>— <span id="firmaNombre">De mí</span></span>
+              </div>
+
+              <p class="paperNote" style="margin:10px 0 0">
+                Tip: si estás en celular, al tocar “Descargar PDF” se abrirá imprimir: ahí elige “Guardar como PDF”.
+              </p>
+            </div>
+          </div>
+
+          <div class="letterBtns">
+            <button class="btnGhost" id="btnBorrarCarta">Borrar</button>
+            <button class="btnGhost" id="btnCopiarCarta">Copiar carta</button>
+            <button class="btnPrimary" id="btnGuardarCarta">Guardar carta</button>
+            <button class="btnPrimary" id="btnPdf">Descargar PDF 🧾</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Listo ✅</div>
+
+  <script>
+    // ======= PERSONALIZA AQUÍ =======
+    const NOMBRE_NOVIA = "Bianca";               // cambia el nombre
+    const FECHA_INICIO = "2025-12-01T00:00:00";  // cambia la fecha (YYYY-MM-DDTHH:mm:ss)
+
+    // ======= DOM =======
+    const elNombre = document.getElementById("nombre");
+    const elFechaTexto = document.getElementById("fechaTexto");
+    const elD = document.getElementById("d");
+    const elH = document.getElementById("h");
+    const elM = document.getElementById("m");
+    const elS = document.getElementById("s");
+    const toast = document.getElementById("toast");
+
+    elNombre.textContent = NOMBRE_NOVIA;
+
+    // Formatear fecha en español
+    const start = new Date(FECHA_INICIO);
+    elFechaTexto.textContent = start.toLocaleDateString("es-CL", {
+      year: "numeric", month: "long", day: "numeric"
+    });
+
+    // ======= CONTADOR =======
+    function tick(){
+      const now = new Date();
+      let diff = now - start;
+      if (diff < 0) diff = 0;
+
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      elD.textContent = days;
+      elH.textContent = hours;
+      elM.textContent = mins;
+      elS.textContent = secs;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ======= TOAST =======
+    let toastTimer = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // ======= SORPRESA + CONFETI =======
+    const btnSorpresa = document.getElementById("btnSorpresa");
+    const frases = [
+      "“Si el mundo se pone pesado, yo te abrazo más fuerte.”",
+      "“Tu risa es mi notificación favorita.”",
+      "“Eres mi calma, mi caos favorito y mi hogar.”",
+      "“Contigo, todo tiene sentido.”",
+      "“Me gustas en todas tus versiones.”"
+    ];
+    const elFrase = document.getElementById("frase");
+
+    btnSorpresa.addEventListener("click", () => {
+      elFrase.textContent = frases[Math.floor(Math.random() * frases.length)];
+      fireConfetti();
+      showToast("✨ Sorpresa activada");
+    });
+
+    // ======= COPIAR MENSAJITO =======
+    document.getElementById("btnCopiar").addEventListener("click", async () => {
+      const text = "Te amo. Gracias por estar conmigo 💗";
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Copiado 💌");
+      }catch(e){
+        showToast("No se pudo copiar (permiso del navegador)");
+      }
+    });
+
+    // ======= CARTA (localStorage) =======
+    const paraNombre = document.getElementById("paraNombre");
+    const firmaNombre = document.getElementById("firmaNombre");
+    const cartaFecha = document.getElementById("cartaFecha");
+    const cartaInput = document.getElementById("cartaInput");
+
+    paraNombre.textContent = NOMBRE_NOVIA;
+    firmaNombre.textContent = "De mí";
+    cartaFecha.textContent = new Date().toLocaleDateString("es-CL", {
+      year:"numeric", month:"long", day:"numeric"
+    });
+
+    const CARTA_KEY = "carta_para_mi_novia";
+
+    function loadCarta(){
+      const saved = localStorage.getItem(CARTA_KEY);
+      if(saved) cartaInput.value = saved;
+    }
+    loadCarta();
+
+    document.getElementById("btnGuardarCarta").addEventListener("click", () => {
+      const val = cartaInput.value.trim();
+      if(!val){
+        showToast("Escribe tu carta primero 🙂");
+        return;
+      }
+      localStorage.setItem(CARTA_KEY, val);
+      showToast("Carta guardada ✅");
+      fireConfetti();
+    });
+
+    document.getElementById("btnBorrarCarta").addEventListener("click", () => {
+      cartaInput.value = "";
+      localStorage.removeItem(CARTA_KEY);
+      showToast("Borrado");
+    });
+
+    document.getElementById("btnCopiarCarta").addEventListener("click", async () => {
+      const text = cartaInput.value.trim();
+      if(!text){
+        showToast("No hay carta para copiar 🙂");
+        return;
+      }
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Carta copiada 💌");
+      }catch(e){
+        showToast("No se pudo copiar (permiso del navegador)");
+      }
+    });
+
+    // ======= PDF (Opción B: ella guarda como PDF en su propio dispositivo) =======
+    document.getElementById("btnPdf").addEventListener("click", () => {
+      const val = cartaInput.value.trim();
+      if(val) localStorage.setItem(CARTA_KEY, val); // guardar antes de imprimir
+      showToast("Abriendo PDF…");
+      window.print(); // ella elige "Guardar como PDF"
+    });
+
+    // Ctrl+Enter para guardar (sin molestar Enter normal)
+    cartaInput.addEventListener("keydown", (e) => {
+      if(e.ctrlKey && e.key === "Enter"){
+        document.getElementById("btnGuardarCarta").click();
+      }
+    });
+
+    // ======= CONFETTI (sin librerías) =======
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    let anim = null;
+
+    function resize(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function fireConfetti(){
+      const count = 160;
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.25;
+
+      for(let i=0;i<count;i++){
+        pieces.push({
+          x: cx,
+          y: cy,
+          vx: (Math.random() - 0.5) * 10,
+          vy: (Math.random() - 1.0) * 12,
+          g: 0.22 + Math.random() * 0.12,
+          size: 4 + Math.random() * 6,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.3,
+          life: 0,
+          max: 90 + Math.floor(Math.random()*40),
+          c: `hsla(${Math.floor(Math.random()*360)}, 95%, 65%, .95)`
+        });
+      }
+
+      if(!anim) loop();
+    }
+
+    function loop(){
+      anim = requestAnimationFrame(loop);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      pieces = pieces.filter(p => p.life < p.max);
+
+      for(const p of pieces){
+        p.life++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.rot += p.vr;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+        ctx.restore();
+      }
+
+      if(pieces.length === 0){
+        cancelAnimationFrame(anim);
+        anim = null;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
